@@ -18,5 +18,14 @@ dataset = [
 def solution() -> Solution:
     return Solution()
 
+def prepare_data(dataset: list[list[str]]) -> list[list[str]]:
+        structured_data = []
+
+        for outer_list in dataset:
+            for inner_list in outer_list:
+                structured_data.append(list(inner_list))
+
+        return structured_data
+
 def test_solution(solution: Solution):
-    assert solution.find_symbols(solution.prepare_data(dataset)) == 4361
+    assert solution.find_symbols(prepare_data(dataset)) == 4361

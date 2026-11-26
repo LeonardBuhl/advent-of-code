@@ -1,0 +1,74 @@
+from pathlib import Path
+
+FILE_PATH = Path(__file__).with_name("data.txt")
+SYMBOLS = "*"
+
+
+class Solution:
+
+    def read_file_in(self) -> list[list[str]]:
+        dataset = []
+
+        with open(FILE_PATH, "r", encoding="UTF-8") as file:
+            for line in file:
+                dataset.append(list(line))
+
+        return dataset
+                
+
+    def find_symbols(self, structured_data) -> int:
+        gear_ratio = 0
+        for outer_index, inner_list in enumerate(structured_data):
+            for inner_index, element in enumerate(inner_list):
+                numbers = []
+                if element in SYMBOLS:
+                    numbers.extend(self.get_adjacent_numbers_from_coords(structured_data, outer_index, inner_index))
+                    if len(numbers) == 2:
+                         gear_ratio += (numbers[0] * numbers[1])
+
+        return gear_ratio
+
+    def get_adjacent_numbers_from_coords(self, dataset: list[list[str]], row: int, col: int) -> list[int]:
+            """ returns a list of numbers that are adjacent to the current symbol """
+    
+            # prevent out of bounds errors:
+            rows = len(dataset)
+            cols = len(dataset[0]) if rows > 0 else 0
+            part_numbers = []
+            found_locations = []
+    
+            for i in range(max(0, row - 1), min(rows, row + 2)):
+                for j in range(max(0, col - 1), min(cols, col + 2)):
+                    if (i, j) != (row, col) and (dataset[i][j]).isdigit() and (i,j) not in found_locations:
+                        # get the entire number
+                        entire_number = [dataset[i][j]]
+                        found_locations.append((i, j))
+                        
+                        # go left
+                        left = j - 1
+                        while left >= 0 and (dataset[i][left]).isdigit():
+                                entire_number.insert(0, dataset[i][left])
+                                found_locations.append((i, left))
+                                left -= 1
+    
+                        # go right
+                        right = j + 1
+                        while right < len(dataset[i]) and (dataset[i][right]).isdigit():
+                            entire_number.append(dataset[i][right])
+                            found_locations.append((i, right))
+                            right += 1
+    
+                        # entire number found, combine into integer
+                        part_numbers.append(int(''.join(map(str, entire_number))))
+                        
+            return part_numbers
+
+
+def main():
+    solution = Solution()
+    structured_data = solution.read_file_in()
+    print(f"{solution.find_symbols(structured_data)=}")
+
+
+if __name__ == "__main__":
+    main()

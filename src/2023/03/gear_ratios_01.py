@@ -14,15 +14,6 @@ class Solution:
                 dataset.append(list(line))
 
         return dataset
-
-    def prepare_data(self, dataset: list[list[str]]) -> list[list[str]]:
-        structured_data = []
-
-        for outer_list in dataset:
-            for inner_list in outer_list:
-                structured_data.append(list(inner_list))
-
-        return structured_data
                 
 
     def find_symbols(self, structured_data) -> int:
@@ -74,9 +65,8 @@ class Solution:
 
 def main():
     solution = Solution()
-    raw_data = solution.read_file_in()
-    # structured_data = solution.prepare_data(raw_data)
-    print(f"{solution.find_symbols(raw_data)=}")
+    structured_data = solution.read_file_in()
+    print(f"{solution.find_symbols(structured_data)=}")
 
 
 if __name__ == "__main__":
