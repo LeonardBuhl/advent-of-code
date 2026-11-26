@@ -1,10 +1,9 @@
 from pathlib import Path
-from typing import Dict, List
 
 FILE_PATH = Path(__file__).with_name("data.txt")
 
 
-def read_file_in() -> List[str]:
+def read_file_in() -> list[str]:
     dataset = []
     with open(FILE_PATH, "r", encoding="UTF-8") as file:
         for line in file:
@@ -12,8 +11,8 @@ def read_file_in() -> List[str]:
     return dataset
 
 
-def prepare_data(dataset: List[str]) -> Dict[str, Dict[str, int]]:
-    def build_color_dict(color_list: List[str]) -> Dict[str, int]:
+def prepare_data(dataset: list[str]) -> dict[str, dict[str, int]]:
+    def build_color_dict(color_list: list[str]) -> dict[str, int]:
         color_dict = {}
         color_dict["red"] = max(
             (int(red.split()[0]) for red in color_list if "red" in red), default=0
@@ -27,12 +26,12 @@ def prepare_data(dataset: List[str]) -> Dict[str, Dict[str, int]]:
         )
         return color_dict
 
-    structured_data: Dict[str, Dict[str, int]] = {}
+    structured_data: dict[str, dict[str, int]] = {}
     for line in dataset:
         key = line.split(":")[0].split()[1]
         temp_value = line.split(":")[1]
         temp_value = temp_value.split(";")
-        value: List[str] = []
+        value: list[str] = []
         for lst in temp_value:
             value.extend(lst.split(","))
         structured_data[key] = build_color_dict(color_list=value)
@@ -40,7 +39,7 @@ def prepare_data(dataset: List[str]) -> Dict[str, Dict[str, int]]:
     return structured_data
 
 
-def find_possible_games(structured_data: Dict[str, Dict[str, int]]) -> int:
+def find_possible_games(structured_data: dict[str, dict[str, int]]) -> int:
     set_power = 0
     result = 0
     for value in structured_data.values():

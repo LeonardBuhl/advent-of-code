@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List
 
 FILE_PATH = Path(__file__).with_name("data.txt")
 SYMBOLS = "@%#-/$&*+="
@@ -7,7 +6,7 @@ SYMBOLS = "@%#-/$&*+="
 
 class Solution:
 
-    def read_file_in(self) -> List[List[str]]:
+    def read_file_in(self) -> list[list[str]]:
         dataset = []
 
         with open(FILE_PATH, "r", encoding="UTF-8") as file:
@@ -16,7 +15,7 @@ class Solution:
 
         return dataset
 
-    def prepare_data(self, dataset: List[List[str]]) -> List[List[str]]:
+    def prepare_data(self, dataset: list[list[str]]) -> list[list[str]]:
         structured_data = []
 
         for outer_list in dataset:
@@ -32,13 +31,11 @@ class Solution:
             for inner_index, element in enumerate(inner_list):
                 if element in SYMBOLS:
                     part_numbers.extend(self.get_adjacent_numbers_from_coords(structured_data, outer_index, inner_index))
-
-        print(part_numbers)
         
         return sum(part_numbers)
 
 
-    def get_adjacent_numbers_from_coords(self, dataset: List[List[str]], row: int, col: int) -> List[int]:
+    def get_adjacent_numbers_from_coords(self, dataset: list[list[str]], row: int, col: int) -> list[int]:
         """ returns a list of numbers that are adjacent to the current symbol """
 
         # prevent out of bounds errors:
@@ -49,28 +46,27 @@ class Solution:
 
         for i in range(max(0, row - 1), min(rows, row + 2)):
             for j in range(max(0, col - 1), min(cols, col + 2)):
-                if (i, j) != (row, col) and (dataset[i][j]).isdigit():
-                    if (i, j) not in found_locations:
-                        # get the entire number
-                        entire_number = [dataset[i][j]]
-                        found_locations.append((i, j))
-                        
-                        # go left
-                        left = j - 1
-                        while left >= 0 and (dataset[i][left]).isdigit():
-                                entire_number.insert(0, dataset[i][left])
-                                found_locations.append((i, left))
-                                left -= 1
+                if (i, j) != (row, col) and (dataset[i][j]).isdigit() and (i,j) not in found_locations:
+                    # get the entire number
+                    entire_number = [dataset[i][j]]
+                    found_locations.append((i, j))
+                    
+                    # go left
+                    left = j - 1
+                    while left >= 0 and (dataset[i][left]).isdigit():
+                            entire_number.insert(0, dataset[i][left])
+                            found_locations.append((i, left))
+                            left -= 1
 
-                        # go right
-                        right = j + 1
-                        while right <= len(dataset[i]) and (dataset[i][right]).isdigit():
-                            entire_number.append(dataset[i][right])
-                            found_locations.append((i, right))
-                            right += 1
+                    # go right
+                    right = j + 1
+                    while right < len(dataset[i]) and (dataset[i][right]).isdigit():
+                        entire_number.append(dataset[i][right])
+                        found_locations.append((i, right))
+                        right += 1
 
-                        # entire number found, combine into integer
-                        part_numbers.append(int(''.join(map(str, entire_number))))
+                    # entire number found, combine into integer
+                    part_numbers.append(int(''.join(map(str, entire_number))))
                     
         return part_numbers
 
@@ -79,8 +75,8 @@ class Solution:
 def main():
     solution = Solution()
     raw_data = solution.read_file_in()
-    structured_data = solution.prepare_data(raw_data)
-    print(f"{solution.find_symbols(structured_data)=}")
+    # structured_data = solution.prepare_data(raw_data)
+    print(f"{solution.find_symbols(raw_data)=}")
 
 
 if __name__ == "__main__":
