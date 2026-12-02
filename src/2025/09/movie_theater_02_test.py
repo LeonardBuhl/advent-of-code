@@ -1,5 +1,5 @@
-""" Test for Laboratories - Part 1 """
-from movie_theater_01 import get_solution, format_data
+""" Test for Movie Theater - Part 2 """
+from movie_theater_02 import get_solution, format_data
 
 
 DATA = \

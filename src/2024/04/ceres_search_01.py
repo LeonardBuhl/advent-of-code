@@ -23,8 +23,8 @@ def get_solution(data: List[List[str]]) -> int:
     """ Get the solution for the challenge """
     result = 0
 
-    max_x = len(data[0])
-    max_y = len(data)
+    max_x = len(data[0])  # cols
+    max_y = len(data)  # rows
 
     target = ['XMAS', 'SAMX']
 

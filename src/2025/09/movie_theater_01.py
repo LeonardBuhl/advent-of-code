@@ -1,4 +1,4 @@
-""" AoC 2025 - Day 7 - Laboratories - Part 1 Module """
+""" AoC 2025 - Day 9 - Movie Theater - Part 1 Module """
 from pathlib import Path
 
 FILE_PATH = Path(__file__).with_name("data.txt")
